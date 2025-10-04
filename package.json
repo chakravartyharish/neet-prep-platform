@@ -1,0 +1,38 @@
+{
+  "name": "neet-prep-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEET Prep AI Platform - Comprehensive learning platform with 50,000+ questions",
+  "author": "NEET Prep Team",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "test": "turbo test",
+    "test:e2e": "turbo test:e2e",
+    "clean": "turbo clean && rm -rf node_modules",
+    "typecheck": "turbo typecheck",
+    "db:push": "cd supabase && supabase db push",
+    "db:reset": "cd supabase && supabase db reset",
+    "db:migrate": "bash scripts/migrate/migrate.sh",
+    "db:seed": "python3 scripts/seed/import_questions.py"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.4",
+    "prettier": "^3.1.0",
+    "turbo": "^1.11.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.12.1"
+}
